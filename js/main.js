@@ -1,23 +1,21 @@
+// Refactored for file:// compatibility (no ES modules)
 
-// Map topic IDs to their module paths
-const topicModules = {
-    'topic-rnn': './topics/01_rnn_encoder_decoder.js',
-    'topic-rnn-issues': './topics/02_rnn_issues.js',
-    'topic-attention': './topics/03_attention.js',
-    'topic-transformer-arch': './topics/04_transformer_arch.js',
-    'topic-self-attention': './topics/05_self_attention.js',
-    'topic-position-encoding': './topics/06_position_encoding.js',
-    'topic-layer-norm': './topics/07_layer_norm.js',
-    'topic-masked-attention': './topics/08_masked_attention.js',
-    'topic-transformer-enc-dec': './topics/09_transformer_enc_dec.js',
-    'topic-residual': './topics/10_residual.js',
-    'topic-pre-training': './topics/11_pre_training.js',
-    'topic-contextual-embeddings': './topics/12_contextual_embeddings.js',
-    'topic-bert': './topics/13_bert.js'
+// Map topic IDs to registered global function keys (filenames without .js)
+const topicMapping = {
+    'topic-rnn': '01_rnn_encoder_decoder',
+    'topic-rnn-issues': '02_rnn_issues',
+    'topic-attention': '03_attention',
+    'topic-transformer-arch': '04_transformer_arch',
+    'topic-self-attention': '05_self_attention',
+    'topic-position-encoding': '06_position_encoding',
+    'topic-layer-norm': '07_layer_norm',
+    'topic-masked-attention': '08_masked_attention',
+    'topic-transformer-enc-dec': '09_transformer_enc_dec',
+    'topic-residual': '10_residual',
+    'topic-pre-training': '11_pre_training',
+    'topic-contextual-embeddings': '12_contextual_embeddings',
+    'topic-bert': '13_bert'
 };
-
-// Cache loaded modules to avoid re-importing
-const loadedModules = {};
 
 document.addEventListener('DOMContentLoaded', () => {
     // Attach click listeners to nav links
@@ -35,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
     switchTopic('topic-rnn');
 });
 
-async function switchTopic(topicId) {
+function switchTopic(topicId) {
     // 1. Update Navigation UI
     document.querySelectorAll('#topic-nav .nav-link').forEach(l => {
         l.classList.remove('active');
@@ -56,34 +54,21 @@ async function switchTopic(topicId) {
         targetSection.classList.add('active');
     }
 
-    // 3. Load Module if not loaded
-    if (!loadedModules[topicId]) {
+    // 3. Invoke registered topic initialization
+    const topicKey = topicMapping[topicId];
+    if (topicKey && window.topics && window.topics[topicKey]) {
+        console.log(`Initializing topic: ${topicKey}`);
         try {
-            const modulePath = topicModules[topicId];
-            if (modulePath) {
-                console.log(`Loading module: ${modulePath}`);
-                const module = await import(modulePath);
-
-                // Initialize the module if it exposes an init function
-                if (module.init) {
-                    module.init();
-                }
-
-                loadedModules[topicId] = module;
-            }
-        } catch (error) {
-            console.error(`Failed to load module for ${topicId}:`, error);
+             window.topics[topicKey]();
+        } catch(e) {
+            console.error(`Error initializing ${topicKey}:`, e);
         }
     } else {
-        // Optional: Re-trigger animation or specific logic on re-visit
-        // if (loadedModules[topicId].refresh) {
-        //     loadedModules[topicId].refresh();
-        // }
+        console.warn(`Topic handler not found for ${topicId} (key: ${topicKey})`);
     }
 
     // 4. Trigger MathJax typeset for the new content
-    if (window.MathJax) {
-        // We might need to wait for DOM updates if the module injects HTML
+    if (window.MathJax && window.MathJax.typesetPromise) {
         setTimeout(() => {
             window.MathJax.typesetPromise([targetSection]).catch((err) => console.log('MathJax error:', err));
         }, 100);
