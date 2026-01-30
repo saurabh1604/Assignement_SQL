@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transformer Architecture: From RNNs to BERT</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/styles.css" rel="stylesheet">
+
+    <!-- MathJax Setup -->
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+
+    <!-- D3.js -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row min-vh-100">
+        <!-- Sidebar Navigation -->
+        <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-dark sidebar collapse">
+            <div class="position-sticky pt-3">
+                <div class="sidebar-header px-3 mb-3 text-white">
+                    <h5><i class="fas fa-network-wired me-2"></i>Transformers</h5>
+                    <small class="text-muted">Interactive Guide</small>
+                </div>
+                <ul class="nav flex-column" id="topic-nav">
+                    <!-- Navigation items will be injected here or hardcoded -->
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-target="topic-rnn">
+                            1. Encoder-Decoder RNN
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-target="topic-rnn-issues">
+                            2. RNN Issues
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-target="topic-attention">
+                            3. Attention Mechanism
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-target="topic-transformer-arch">
+                            4. Transformer Arch
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-target="topic-self-attention">
+                            5. Self-Attention
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-target="topic-position-encoding">
+                            6. Position Encoding
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-target="topic-masked-attention">
+                            7. Masked Self-Attention
+                        </a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link" href="#" data-target="topic-transformer-enc-dec">
+                            8. Transformer Enc-Dec
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-target="topic-layer-norm">
+                            9. Layer Normalization
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-target="topic-residual">
+                            10. Residual Connection
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-target="topic-pre-training">
+                            11. Pre-training
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-target="topic-contextual-embeddings">
+                            12. Contextual Embeddings
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-target="topic-bert">
+                            13. BERT
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="mt-4 px-3 text-muted small">
+                    <p>Select a topic to begin learning.</p>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            <!-- Mobile Toggle -->
+            <button class="btn btn-outline-secondary d-md-none mb-3" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar">
+                <i class="fas fa-bars"></i> Menu
+            </button>
+
+            <!-- Content Container -->
+            <div id="content-area">
+                <!-- Topic: RNN Encoder-Decoder -->
+                <section id="topic-rnn" class="topic-section active">
+                    <div class="row">
+                        <div class="col-lg-5 text-content">
+                            <!-- Explanation injected via JS -->
+                            <h2>Encoder-Decoder with RNN</h2>
+                            <div id="desc-rnn">Loading...</div>
+                        </div>
+                        <div class="col-lg-7 viz-content">
+                            <!-- Visualization Container -->
+                            <div class="card bg-dark text-white shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title text-info"><i class="fas fa-eye me-2"></i>Visualization</h5>
+                                    <div id="viz-rnn" class="viz-container"></div>
+                                    <div id="controls-rnn" class="viz-controls mt-3"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Topic: RNN Issues -->
+                <section id="topic-rnn-issues" class="topic-section d-none">
+                    <div class="row">
+                        <div class="col-lg-5 text-content">
+                            <h2>Issues with Recurrent Models</h2>
+                            <div id="desc-rnn-issues">Loading...</div>
+                        </div>
+                        <div class="col-lg-7 viz-content">
+                            <div class="card bg-dark text-white shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title text-info">Visualizing Vanishing Gradients</h5>
+                                    <div id="viz-rnn-issues" class="viz-container"></div>
+                                    <div id="controls-rnn-issues" class="viz-controls mt-3"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Topic: Attention -->
+                <section id="topic-attention" class="topic-section d-none">
+                     <div class="row">
+                        <div class="col-lg-5 text-content">
+                            <h2>The Attention Mechanism</h2>
+                            <div id="desc-attention">Loading...</div>
+                        </div>
+                        <div class="col-lg-7 viz-content">
+                            <div class="card bg-dark text-white shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title text-info">Attention Weights</h5>
+                                    <div id="viz-attention" class="viz-container"></div>
+                                    <div id="controls-attention" class="viz-controls mt-3"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Placeholder for other topics (Pattern repeats) -->
+                <!-- I will generate these containers dynamically or add them as I build them to keep file size manageable,
+                     but for the skeleton I will add the containers for the remaining topics now so the nav works immediately. -->
+
+                <section id="topic-transformer-arch" class="topic-section d-none">
+                     <div class="row"><div class="col-lg-5 text-content"><h2>Transformer Architecture</h2><div id="desc-transformer-arch">Loading...</div></div><div class="col-lg-7 viz-content"><div class="card bg-dark text-white shadow-sm"><div class="card-body"><div id="viz-transformer-arch" class="viz-container"></div><div id="controls-transformer-arch" class="viz-controls mt-3"></div></div></div></div></div>
+                </section>
+
+                <section id="topic-self-attention" class="topic-section d-none">
+                     <div class="row"><div class="col-lg-5 text-content"><h2>Self-Attention & Multi-Head</h2><div id="desc-self-attention">Loading...</div></div><div class="col-lg-7 viz-content"><div class="card bg-dark text-white shadow-sm"><div class="card-body"><div id="viz-self-attention" class="viz-container"></div><div id="controls-self-attention" class="viz-controls mt-3"></div></div></div></div></div>
+                </section>
+
+                <section id="topic-position-encoding" class="topic-section d-none">
+                     <div class="row"><div class="col-lg-5 text-content"><h2>Position Encoding</h2><div id="desc-position-encoding">Loading...</div></div><div class="col-lg-7 viz-content"><div class="card bg-dark text-white shadow-sm"><div class="card-body"><div id="viz-position-encoding" class="viz-container"></div><div id="controls-position-encoding" class="viz-controls mt-3"></div></div></div></div></div>
+                </section>
+
+                <section id="topic-layer-norm" class="topic-section d-none">
+                     <div class="row"><div class="col-lg-5 text-content"><h2>Layer Normalization</h2><div id="desc-layer-norm">Loading...</div></div><div class="col-lg-7 viz-content"><div class="card bg-dark text-white shadow-sm"><div class="card-body"><div id="viz-layer-norm" class="viz-container"></div><div id="controls-layer-norm" class="viz-controls mt-3"></div></div></div></div></div>
+                </section>
+
+                <section id="topic-residual" class="topic-section d-none">
+                     <div class="row"><div class="col-lg-5 text-content"><h2>Residual Connections</h2><div id="desc-residual">Loading...</div></div><div class="col-lg-7 viz-content"><div class="card bg-dark text-white shadow-sm"><div class="card-body"><div id="viz-residual" class="viz-container"></div><div id="controls-residual" class="viz-controls mt-3"></div></div></div></div></div>
+                </section>
+
+                <section id="topic-masked-attention" class="topic-section d-none">
+                     <div class="row"><div class="col-lg-5 text-content"><h2>Masked Self-Attention</h2><div id="desc-masked-attention">Loading...</div></div><div class="col-lg-7 viz-content"><div class="card bg-dark text-white shadow-sm"><div class="card-body"><div id="viz-masked-attention" class="viz-container"></div><div id="controls-masked-attention" class="viz-controls mt-3"></div></div></div></div></div>
+                </section>
+
+                <section id="topic-transformer-enc-dec" class="topic-section d-none">
+                     <div class="row"><div class="col-lg-5 text-content"><h2>Transformer Encoder-Decoder</h2><div id="desc-transformer-enc-dec">Loading...</div></div><div class="col-lg-7 viz-content"><div class="card bg-dark text-white shadow-sm"><div class="card-body"><div id="viz-transformer-enc-dec" class="viz-container"></div><div id="controls-transformer-enc-dec" class="viz-controls mt-3"></div></div></div></div></div>
+                </section>
+
+                <section id="topic-pre-training" class="topic-section d-none">
+                     <div class="row"><div class="col-lg-5 text-content"><h2>Pre-training</h2><div id="desc-pre-training">Loading...</div></div><div class="col-lg-7 viz-content"><div class="card bg-dark text-white shadow-sm"><div class="card-body"><div id="viz-pre-training" class="viz-container"></div><div id="controls-pre-training" class="viz-controls mt-3"></div></div></div></div></div>
+                </section>
+
+                <section id="topic-contextual-embeddings" class="topic-section d-none">
+                     <div class="row"><div class="col-lg-5 text-content"><h2>Contextual Embeddings</h2><div id="desc-contextual-embeddings">Loading...</div></div><div class="col-lg-7 viz-content"><div class="card bg-dark text-white shadow-sm"><div class="card-body"><div id="viz-contextual-embeddings" class="viz-container"></div><div id="controls-contextual-embeddings" class="viz-controls mt-3"></div></div></div></div></div>
+                </section>
+
+                <section id="topic-bert" class="topic-section d-none">
+                     <div class="row"><div class="col-lg-5 text-content"><h2>BERT</h2><div id="desc-bert">Loading...</div></div><div class="col-lg-7 viz-content"><div class="card bg-dark text-white shadow-sm"><div class="card-body"><div id="viz-bert" class="viz-container"></div><div id="controls-bert" class="viz-controls mt-3"></div></div></div></div></div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Bootstrap Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Scripts (Loaded sequentially for file:// compatibility) -->
+<script src="js/utils/viz-lib.js"></script>
+
+<!-- Topics -->
+<script src="js/topics/01_rnn_encoder_decoder.js"></script>
+<script src="js/topics/02_rnn_issues.js"></script>
+<script src="js/topics/03_attention.js"></script>
+<script src="js/topics/04_transformer_arch.js"></script>
+<script src="js/topics/05_self_attention.js"></script>
+<script src="js/topics/06_position_encoding.js"></script>
+<script src="js/topics/07_layer_norm.js"></script>
+<script src="js/topics/08_masked_attention.js"></script>
+<script src="js/topics/09_transformer_enc_dec.js"></script>
+<script src="js/topics/10_residual.js"></script>
+<script src="js/topics/11_pre_training.js"></script>
+<script src="js/topics/12_contextual_embeddings.js"></script>
+<script src="js/topics/13_bert.js"></script>
+
+<!-- Main Logic -->
+<script src="js/main.js"></script>
+
+</body>
+</html>

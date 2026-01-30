@@ -1,0 +1,130 @@
+:root {
+    --bg-dark: #121212;
+    --bg-sidebar: #1f1f1f;
+    --bg-card: #2c2c2c;
+    --text-primary: #e0e0e0;
+    --text-secondary: #b0b0b0;
+    --accent-color: #0dcaf0; /* Bootstrap info color */
+    --border-color: #333;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Sidebar Styles */
+#sidebar {
+    background-color: var(--bg-sidebar);
+    height: 100vh;
+    border-right: 1px solid var(--border-color);
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.sidebar-header {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+.nav-link {
+    color: var(--text-secondary);
+    border-radius: 4px;
+    margin-bottom: 2px;
+    transition: all 0.2s;
+}
+
+.nav-link:hover {
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.nav-link.active {
+    color: #fff;
+    background-color: var(--accent-color);
+}
+
+/* Main Content */
+main {
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.section-title {
+    color: var(--accent-color);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+}
+
+.text-content {
+    padding-right: 2rem;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.text-content h4 {
+    color: #fff;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.content-box {
+    background: transparent;
+}
+
+/* Visualization Containers */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+}
+
+.viz-container {
+    width: 100%;
+    height: 500px;
+    position: relative;
+    background-color: #222; /* Slightly darker for the canvas */
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.viz-controls {
+    min-height: 50px;
+}
+
+/* MathJax Overrides */
+mjx-container {
+    color: var(--text-primary) !important;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Topic Sections */
+.topic-section {
+    display: none; /* Hidden by default */
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.topic-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
