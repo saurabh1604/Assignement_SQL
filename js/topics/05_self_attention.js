@@ -20,17 +20,25 @@
             const descEl = document.getElementById(descId);
             if (!descEl) console.error("Desc Element not found!");
             descEl.innerHTML = `
-                <p><strong>Self-Attention</strong> allows the model to associate each word in the input with every other word.</p>
-                <p>For each input vector $x$, we create three vectors: <strong>Query ($q$)</strong>, <strong>Key ($k$)</strong>, and <strong>Value ($v$)</strong>. These are created by multiplying the input by weight matrices $W^Q, W^K, W^V$.</p>
+                <p><strong>Self-Attention</strong> is the mechanism that allows the model to "understand" a word by looking at its relationship with every other word in the sentence.</p>
+                <p>Think of it as a <strong>Database Query</strong>:</p>
+                <ul>
+                    <li><span style="color:#0dcaf0"><strong>Query ($q$)</strong></span>: What I am looking for? (e.g., "subject of the sentence")</li>
+                    <li><span style="color:#ffc107"><strong>Key ($k$)</strong></span>: What do I define myself as? (e.g., "I am a noun")</li>
+                    <li><span style="color:#28a745"><strong>Value ($v$)</strong></span>: What is my actual content? (e.g., the word embedding itself)</li>
+                </ul>
+                <p>For each input vector $x$, we generate these three vectors using learnable weight matrices $W^Q, W^K, W^V$.</p>
 
-                <h4>The Calculation Steps:</h4>
+                <h4>The Intuitive Calculation:</h4>
                 <ol>
-                    <li><strong>Score:</strong> Calculate the dot product of the Query with all Keys: $q \\cdot k^T$. This tells us how much focus to put on other parts.</li>
-                    <li><strong>Scale:</strong> Divide by $\\sqrt{d_k}$ to stabilize gradients.</li>
-                    <li><strong>Softmax:</strong> Normalize the scores to probabilities (sum to 1).</li>
-                    <li><strong>Weighted Sum:</strong> Multiply each Value vector by the softmax score and sum them up: $z = \\sum \\text{softmax} \\cdot v$.</li>
+                    <li><strong>Similarity Search ($QK^T$):</strong> We calculate the dot product between the <span style="color:#0dcaf0">Query</span> of the current word and the <span style="color:#ffc107">Keys</span> of all other words. A high dot product means they are highly related (they "attend" to each other).</li>
+                    <li><strong>Stability Scaling ($\sqrt{d_k}$):</strong> As the dimension $d_k$ grows, the dot products can get huge, pushing the Softmax into regions where gradients are tiny. Dividing by $\sqrt{d_k}$ brings numbers back to a manageable range (variance=1).</li>
+                    <li><strong>Normalization (Softmax):</strong> We convert the raw scores into probabilities so they sum to 1. This is the "attention weight".</li>
+                    <li><strong>Content Aggregation ($z$):</strong> We take a weighted sum of the <span style="color:#28a745">Values</span> using the attention weights. This produces a new representation $z$ that is a mix of all relevant words.</li>
                 </ol>
-                <p>$$ \\text{Attention}(Q, K, V) = \\text{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V $$</p>
+                <div class="alert alert-dark border-secondary">
+                    <p class="mb-0">$$ \\text{Attention}(Q, K, V) = \\text{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V $$</p>
+                </div>
             `;
 
             // 2. Controls
@@ -100,23 +108,23 @@
                     // Show Inputs and W matrices
                     drawMatrix(svg, inputs, { x: 50, y: 50, cellSize: 40, title: "Inputs (X)" });
 
-                    drawMatrix(svg, WQ, { x: 250, y: 50, cellSize: 30, title: "W_Q" });
-                    drawMatrix(svg, WK, { x: 380, y: 50, cellSize: 30, title: "W_K" });
-                    drawMatrix(svg, WV, { x: 510, y: 50, cellSize: 30, title: "W_V" });
+                    drawMatrix(svg, WQ, { x: 250, y: 50, cellSize: 30, title: "W_Q (Query Weights)", colorScale: d3.scaleSequential(d3.interpolateBlues) });
+                    drawMatrix(svg, WK, { x: 380, y: 50, cellSize: 30, title: "W_K (Key Weights)", colorScale: d3.scaleSequential(d3.interpolateOranges) });
+                    drawMatrix(svg, WV, { x: 510, y: 50, cellSize: 30, title: "W_V (Value Weights)", colorScale: d3.scaleSequential(d3.interpolateGreens) });
 
                     svg.append("text").attr("x", midX).attr("y", 200).attr("text-anchor", "middle").attr("fill", "#aaa").text("X multiplied by W's creates Q, K, V");
                 }
                 else if (currentStep === 2) {
                     // Show Q, K, V
-                    drawMatrix(svg, Q, { x: 50, y: 100, cellSize: 40, title: "Query (Q)" });
-                    drawMatrix(svg, K, { x: 250, y: 100, cellSize: 40, title: "Key (K)" });
-                    drawMatrix(svg, V, { x: 450, y: 100, cellSize: 40, title: "Value (V)" });
+                    drawMatrix(svg, Q, { x: 50, y: 100, cellSize: 40, title: "Query (Q)", colorScale: d3.scaleSequential(d3.interpolateBlues) });
+                    drawMatrix(svg, K, { x: 250, y: 100, cellSize: 40, title: "Key (K)", colorScale: d3.scaleSequential(d3.interpolateOranges) });
+                    drawMatrix(svg, V, { x: 450, y: 100, cellSize: 40, title: "Value (V)", colorScale: d3.scaleSequential(d3.interpolateGreens) });
                 }
                 else if (currentStep === 3) {
                     // Show Score Calc
-                    drawMatrix(svg, Q, { x: 50, y: 50, cellSize: 30, title: "Q" });
+                    drawMatrix(svg, Q, { x: 50, y: 50, cellSize: 30, title: "Q", colorScale: d3.scaleSequential(d3.interpolateBlues) });
                     svg.append("text").attr("x", 170).attr("y", 100).text("x").attr("fill", "white");
-                    drawMatrix(svg, KT, { x: 200, y: 50, cellSize: 30, title: "K_Transpose" });
+                    drawMatrix(svg, KT, { x: 200, y: 50, cellSize: 30, title: "K_Transpose", colorScale: d3.scaleSequential(d3.interpolateOranges) });
 
                     svg.append("text").attr("x", 320).attr("y", 100).text("=").attr("fill", "white");
 
@@ -126,7 +134,7 @@
                      // Show Final Mult
                     drawMatrix(svg, attentionWeights, { x: 50, y: 100, cellSize: 40, title: "Attention Weights" });
                     svg.append("text").attr("x", 180).attr("y", 150).text("x").attr("fill", "white");
-                    drawMatrix(svg, V, { x: 220, y: 100, cellSize: 40, title: "Values (V)" });
+                    drawMatrix(svg, V, { x: 220, y: 100, cellSize: 40, title: "Values (V)", colorScale: d3.scaleSequential(d3.interpolateGreens) });
 
                     svg.append("text").attr("x", 380).attr("y", 150).text("=").attr("fill", "white");
 
@@ -147,8 +155,8 @@
                         // Update text
                         const texts = [
                             "Input vectors X multiplied by Weights to get Q, K, V.",
-                            "Q, K, and V matrices represent the input in different subspaces.",
-                            "Dot product of Q and K^T gives raw scores. Softmax normalizes them.",
+                            "Q, K, and V matrices represent the input in different subspaces (Search vs Content).",
+                            "Dot product of Q and K^T gives raw affinity scores. Softmax normalizes them to sum to 1.",
                             "Multiply normalized scores with V to get the final context-aware embedding."
                         ];
                         document.getElementById('sa-explanation').innerText = texts[i-1];
